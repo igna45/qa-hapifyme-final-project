@@ -1,0 +1,9 @@
+pages\HeaderComponent.class
+stepdefinitions\LoginSteps.class
+pages\LoginPage.class
+stepdefinitions\Hooks.class
+stepdefinitions\PostSteps.class
+stepdefinitions\ProfileSteps.class
+runners\TestRunner.class
+pages\IndexPage.class
+pages\ProfilePage.class

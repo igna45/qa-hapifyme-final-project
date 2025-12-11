@@ -1,0 +1,7130 @@
+<html><head>
+	<title>Welcome to hapifyMe!</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon_io/favicon-128x128.png">
+	<!-- Javascript -->
+	 <!-- Add GA4 Tracking Code -->
+	  <!-- Google tag (gtag.js) -->
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EH579D76V5"></script>
+		<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-EH579D76V5');
+		</script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+	<script src="assets/js/bootstrap.js"></script>
+	<script src="assets/js/bootbox.min.js"></script>
+	<script src="assets/js/demo.js"></script>
+	<script src="assets/js/jquery.Jcrop.js"></script>
+	<script src="assets/js/jcrop_bits.js"></script>
+
+	<!-- CSS -->
+	<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="assets/css/bootstrap.css">
+	<link rel="stylesheet" href="assets/css/jquery.Jcrop.css" type="text/css">
+	<link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+
+	<div class="top_bar"> 
+
+		<div class="logo">
+			
+		<a href="index.php">
+        	<img src="assets/images/logo_1.png" alt="hapifyMe Logo" class="logo-img">
+        	hapifyMe.
+    	</a>
+		</div>
+
+
+		<div class="search">
+			<form action="search.php" method="GET" name="search_form">
+				<input type="text" onkeyup="getLiveSearchUsers(this.value, 'alexandra_igna_1')" name="q" placeholder="Search..." autocomplete="off" id="search_text_input">
+
+				<div class="button_holder">
+					<img src="assets/images/icons/magnifying_glass.png" alt="">
+				</div>
+			</form>
+
+			<div class="search_results">
+			</div>
+
+			<div class="search_results_footer_empty">
+			</div>
+		</div>
+		<nav>
+			
+
+			<a href="alexandra_igna_1">
+				Alexandra			</a>
+			<a href="index.php">
+				<i class="fa fa-home fa-lg"></i>
+			</a>
+			<a href="javascript:void(0);" onclick="getDropdownData('alexandra_igna_1', 'message')">
+				<i class="fa fa-envelope fa-lg"></i>
+							</a>
+			<a href="javascript:void(0);" onclick="getDropdownData('alexandra_igna_1', 'notification')">
+				<i class="fa fa-bell fa-lg"></i>
+							</a>
+			<a href="requests.php">
+				<i class="fa fa-users fa-lg"></i>
+							</a>
+			<a href="settings.php">
+				<i class="fa fa-cog fa-lg"></i>
+			</a>
+			<a id="logout_button" href="includes/handlers/logout.php">
+				<i class="fa fa-sign-out fa-lg"></i>
+			</a>
+
+		</nav>
+
+		<div class="dropdown_data_window" style="height:0px; border:none;"></div>
+		<input type="hidden" id="dropdown_data_type" value="">
+
+
+	</div>
+
+
+	<script>
+	var userLoggedIn = 'alexandra_igna_1';
+
+	$(document).ready(function() {
+
+		$('.dropdown_data_window').scroll(function() {
+			var inner_height = $('.dropdown_data_window').innerHeight(); //Div containing data
+			var scroll_top = $('.dropdown_data_window').scrollTop();
+			var page = $('.dropdown_data_window').find('.nextPageDropdownData').val();
+			var noMoreData = $('.dropdown_data_window').find('.noMoreDropdownData').val();
+
+			if ((scroll_top + inner_height >= $('.dropdown_data_window')[0].scrollHeight) && noMoreData == 'false') {
+
+				var pageName; //Holds name of page to send ajax request to
+				var type = $('#dropdown_data_type').val();
+
+
+				if(type == 'notification')
+					pageName = "ajax_load_notifications.php";
+				else if(type = 'message')
+					pageName = "ajax_load_messages.php"
+
+
+				var ajaxReq = $.ajax({
+					url: "includes/handlers/" + pageName,
+					type: "POST",
+					data: "page=" + page + "&userLoggedIn=" + userLoggedIn,
+					cache:false,
+
+					success: function(response) {
+						$('.dropdown_data_window').find('.nextPageDropdownData').remove(); //Removes current .nextpage 
+						$('.dropdown_data_window').find('.noMoreDropdownData').remove(); //Removes current .nextpage 
+
+
+						$('.dropdown_data_window').append(response);
+					}
+				});
+
+			} //End if 
+
+			return false;
+
+		}); //End (window).scroll(function())
+
+
+	});
+
+	</script>
+
+
+	<div class="wrapper">	<div class="user_details column">
+		<a href="alexandra_igna_1">  <img src="assets/images/profile_pics/defaults/head_deep_blue.png"> </a>
+
+		<div class="user_details_left_right">
+			<a href="alexandra_igna_1">
+			Alexandra Igna			</a>
+			<br>
+			Posts: 9<br>Likes: 0		</div>
+
+	</div>
+
+	<div class="main_column column">
+		<form class="post_form" action="index.php" method="POST" enctype="multipart/form-data">
+			<input type="file" name="fileToUpload" id="fileToUpload">
+			<textarea name="post_text" id="post_text" placeholder="Got something to say?"></textarea>
+			<input type="submit" name="post" id="post_button" value="Post">
+			<hr>
+
+		</form>
+
+		<div class="posts_area">					<script> 
+						function toggle434() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment434");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post434').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=434", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle433() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment433");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post433').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=433", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle432() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment432");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post432').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=432", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle431() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment431");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post431').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=431", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle430() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment430");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post430').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=430", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle429() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment429");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post429').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=429", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle428() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment428");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post428').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=428", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle427() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment427");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post427').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=427", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+									<script> 
+						function toggle426() {
+
+							var target = $(event.target);
+							if (!target.is("a")) {
+								var element = document.getElementById("toggleComment426");
+
+								if(element.style.display == "block") 
+									element.style.display = "none";
+								else 
+									element.style.display = "block";
+							}
+						}
+
+					</script>
+									<script>
+
+					$(document).ready(function() {
+
+						$('#post426').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=426", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post425').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=425", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post424').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=424", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post423').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=423", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post422').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=422", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post421').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=421", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post420').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=420", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post419').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=419", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post418').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=418", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post417').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=417", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post415').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=415", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post414').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=414", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post413').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=413", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post412').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=412", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post411').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=411", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post410').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=410", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post409').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=409", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post408').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=408", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post407').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=407", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post406').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=406", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post405').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=405", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post404').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=404", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post403').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=403", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post402').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=402", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post400').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=400", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post399').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=399", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post398').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=398", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post393').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=393", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post392').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=392", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post390').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=390", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post389').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=389", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post388').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=388", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post387').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=387", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post386').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=386", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post385').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=385", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post384').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=384", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post383').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=383", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post382').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=382", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post381').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=381", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post380').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=380", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post379').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=379", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post378').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=378", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post377').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=377", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post376').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=376", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post375').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=375", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post374').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=374", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post373').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=373", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post372').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=372", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post371').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=371", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post370').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=370", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post369').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=369", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post368').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=368", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post367').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=367", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post366').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=366", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post365').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=365", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post364').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=364", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post363').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=363", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post362').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=362", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post361').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=361", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post360').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=360", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post359').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=359", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post358').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=358", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post357').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=357", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post356').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=356", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post355').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=355", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post354').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=354", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post353').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=353", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post352').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=352", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post351').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=351", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post350').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=350", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post349').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=349", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post348').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=348", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post347').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=347", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post346').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=346", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post345').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=345", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post344').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=344", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post343').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=343", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post342').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=342", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post341').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=341", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post340').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=340", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post339').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=339", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post338').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=338", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post337').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=337", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post336').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=336", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post335').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=335", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post334').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=334", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post333').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=333", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post332').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=332", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post331').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=331", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post330').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=330", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post329').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=329", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post328').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=328", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post327').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=327", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post326').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=326", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post325').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=325", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post324').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=324", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post323').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=323", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post322').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=322", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post321').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=321", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post320').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=320", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post319').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=319", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post316').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=316", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post315').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=315", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post314').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=314", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post313').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=313", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post312').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=312", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post311').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=311", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post310').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=310", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post309').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=309", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post308').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=308", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post307').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=307", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post306').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=306", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post305').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=305", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post304').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=304", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post303').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=303", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post302').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=302", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post301').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=301", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post300').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=300", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post299').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=299", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post298').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=298", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post297').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=297", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post296').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=296", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post295').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=295", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post294').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=294", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post293').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=293", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post292').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=292", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post291').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=291", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post290').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=290", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post289').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=289", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post288').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=288", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post287').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=287", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post286').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=286", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post285').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=285", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post284').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=284", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post283').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=283", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post282').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=282", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post281').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=281", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post280').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=280", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post279').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=279", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post278').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=278", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post277').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=277", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post276').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=276", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post275').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=275", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post274').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=274", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post273').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=273", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post272').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=272", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post271').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=271", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post270').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=270", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post269').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=269", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post268').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=268", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post267').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=267", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post266').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=266", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post265').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=265", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post264').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=264", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post263').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=263", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post262').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=262", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post261').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=261", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post260').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=260", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post259').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=259", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post258').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=258", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post257').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=257", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post256').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=256", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post255').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=255", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post254').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=254", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post253').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=253", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post252').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=252", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post251').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=251", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post250').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=250", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post249').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=249", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post247').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=247", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post246').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=246", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post245').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=245", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post244').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=244", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post243').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=243", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post242').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=242", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post241').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=241", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post240').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=240", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post239').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=239", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post238').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=238", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post237').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=237", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post236').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=236", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post235').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=235", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post234').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=234", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post233').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=233", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post232').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=232", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post231').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=231", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post230').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=230", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post229').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=229", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post228').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=228", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post227').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=227", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post226').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=226", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post225').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=225", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post224').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=224", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post223').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=223", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post222').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=222", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post221').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=221", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post220').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=220", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post219').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=219", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post218').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=218", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post217').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=217", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post216').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=216", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post215').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=215", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post214').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=214", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post213').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=213", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post212').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=212", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post211').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=211", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post210').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=210", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post209').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=209", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post208').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=208", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post207').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=207", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post206').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=206", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post205').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=205", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post204').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=204", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post203').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=203", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post202').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=202", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post201').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=201", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post200').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=200", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post199').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=199", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post198').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=198", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post197').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=197", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post196').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=196", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post195').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=195", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post194').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=194", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post193').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=193", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post192').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=192", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post191').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=191", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post190').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=190", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post189').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=189", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post188').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=188", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post187').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=187", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post186').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=186", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post185').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=185", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post184').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=184", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post183').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=183", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post182').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=182", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post181').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=181", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post180').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=180", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post179').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=179", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post178').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=178", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post177').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=177", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post176').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=176", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post175').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=175", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post174').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=174", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post173').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=173", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post172').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=172", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post171').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=171", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post170').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=170", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post169').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=169", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post156').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=156", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post155').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=155", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post148').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=148", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post147').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=147", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post146').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=146", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post145').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=145", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post144').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=144", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post143').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=143", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post142').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=142", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post141').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=141", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post140').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=140", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post139').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=139", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post137').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=137", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post136').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=136", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post135').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=135", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post134').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=134", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post133').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=133", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post132').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=132", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post129').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=129", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post125').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=125", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post123').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=123", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post122').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=122", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post121').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=121", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post120').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=120", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post119').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=119", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post118').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=118", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post117').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=117", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post116').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=116", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post115').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=115", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post114').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=114", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post113').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=113", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post112').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=112", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post111').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=111", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post110').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=110", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post109').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=109", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post108').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=108", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post107').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=107", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post106').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=106", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post105').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=105", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post104').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=104", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post103').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=103", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post102').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=102", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post101').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=101", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post100').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=100", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post99').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=99", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post98').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=98", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post97').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=97", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post94').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=94", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post93').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=93", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post92').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=92", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post90').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=90", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post89').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=89", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post88').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=88", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post87').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=87", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post86').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=86", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post85').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=85", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post84').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=84", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post82').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=82", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post81').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=81", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post75').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=75", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post72').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=72", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post71').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=71", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post68').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=68", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post66').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=66", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post65').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=65", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post64').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=64", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post63').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=63", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post62').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=62", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post61').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=61", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post54').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=54", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post52').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=52", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post50').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=50", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post48').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=48", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post47').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=47", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post29').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=29", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post27').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=27", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post26').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=26", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post24').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=24", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post21').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=21", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post16').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=16", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post8').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=8", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post7').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=7", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post6').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=6", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post4').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=4", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post3').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=3", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post2').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=2", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+								<script>
+
+					$(document).ready(function() {
+
+						$('#post1').on('click', function() {
+							bootbox.confirm("Are you sure you want to delete this post?", function(result) {
+
+								$.post("includes/form_handlers/delete_post.php?post_id=1", {result:result});
+
+								if(result)
+									location.reload();
+
+							});
+						});
+
+
+					});
+
+				</script>
+				<div class="status_post" onclick="javascript:toggle434()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;34 seconds ago
+									<button class="delete_button btn-danger" id="post434">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 3!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=434" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment434" style="display:none;">
+								<iframe src="comment_frame.php?post_id=434" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle433()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;57 seconds ago
+									<button class="delete_button btn-danger" id="post433">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 2!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=433" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment433" style="display:none;">
+								<iframe src="comment_frame.php?post_id=433" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle432()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;1 minute ago
+									<button class="delete_button btn-danger" id="post432">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 1!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=432" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment432" style="display:none;">
+								<iframe src="comment_frame.php?post_id=432" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle431()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;8 minutes ago
+									<button class="delete_button btn-danger" id="post431">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 3!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=431" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment431" style="display:none;">
+								<iframe src="comment_frame.php?post_id=431" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle430()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;9 minutes ago
+									<button class="delete_button btn-danger" id="post430">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 2!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=430" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment430" style="display:none;">
+								<iframe src="comment_frame.php?post_id=430" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle429()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;10 minutes ago
+									<button class="delete_button btn-danger" id="post429">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello Post 1!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=429" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment429" style="display:none;">
+								<iframe src="comment_frame.php?post_id=429" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle428()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;14 minutes ago
+									<button class="delete_button btn-danger" id="post428">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Another post with Selenide</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=428" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment428" style="display:none;">
+								<iframe src="comment_frame.php?post_id=428" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle427()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;15 minutes ago
+									<button class="delete_button btn-danger" id="post427">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">First BDD post</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=427" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment427" style="display:none;">
+								<iframe src="comment_frame.php?post_id=427" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><div class="status_post" onclick="javascript:toggle426()">
+								<div class="post_profile_pic">
+									<img src="assets/images/profile_pics/defaults/head_deep_blue.png" width="50">
+								</div>
+
+								<div class="posted_by" style="color:#ACACAC;">
+									<a href="alexandra_igna_1"> Alexandra Igna </a> 
+									<span class="user_to"></span> &nbsp;&nbsp;&nbsp;&nbsp;15 minutes ago
+									<button class="delete_button btn-danger" id="post426">X</button>
+								</div>
+								<div id="post_body">
+									<span class="post_body_content">Hello from BDD + Selenide!</span>
+									<br>
+									
+									<br>
+									<br>
+								</div>
+
+								<div class="newsfeedPostOptions">
+									<span class="comments_count">Comments(0)</span>&nbsp;&nbsp;&nbsp;
+									<iframe src="like.php?post_id=426" scrolling="no"></iframe>
+								</div>
+
+							</div>
+							<div class="post_comment" id="toggleComment426" style="display:none;">
+								<iframe src="comment_frame.php?post_id=426" id="comment_iframe" frameborder="0"></iframe>
+							</div>
+							<hr><input type="hidden" class="noMorePosts" value="true"><p style="text-align: centre;"> No more posts to show! </p></div>
+		<img id="loading" src="assets/images/icons/loading.gif" style="display: none;">
+
+
+	</div>
+
+	<div class="user_details column">
+
+<h4>Trending words</h4>
+
+<div class="trends">
+	<div style'padding:="" 1px'="">Ut<br></div><br><div style'padding:="" 1px'="">Et<br></div><br><div style'padding:="" 1px'="">Sed<br></div><br><div style'padding:="" 1px'="">Postare<br></div><br><div style'padding:="" 1px'="">Nec<br></div><br><div style'padding:="" 1px'="">Ac<br></div><br><div style'padding:="" 1px'="">Nunc<br></div><br><div style'padding:="" 1px'="">Quis<br></div><br><div style'padding:="" 1px'="">Test<br></div><br></div>
+
+
+</div>
+
+	<script>
+	var userLoggedIn = 'alexandra_igna_1';
+
+	$(document).ready(function() {
+
+		$('#loading').show();
+
+		//Original ajax request for loading first posts 
+		$.ajax({
+			url: "includes/handlers/ajax_load_posts.php",
+			type: "POST",
+			data: "page=1&userLoggedIn=" + userLoggedIn,
+			cache:false,
+
+			success: function(data) {
+				$('#loading').hide();
+				$('.posts_area').html(data);
+			}
+		});
+
+		$(window).scroll(function() {
+			var height = $('.posts_area').height(); //Div containing posts
+			var scroll_top = $(this).scrollTop();
+			var page = $('.posts_area').find('.nextPage').val();
+			var noMorePosts = $('.posts_area').find('.noMorePosts').val();
+
+			if ((document.body.scrollHeight == document.body.scrollTop + window.innerHeight) && noMorePosts == 'false') {
+				$('#loading').show();
+
+				var ajaxReq = $.ajax({
+					url: "includes/handlers/ajax_load_posts.php",
+					type: "POST",
+					data: "page=" + page + "&userLoggedIn=" + userLoggedIn,
+					cache:false,
+
+					success: function(response) {
+						$('.posts_area').find('.nextPage').remove(); //Removes current .nextpage 
+						$('.posts_area').find('.noMorePosts').remove(); //Removes current .nextpage 
+
+						$('#loading').hide();
+						$('.posts_area').append(response);
+					}
+				});
+
+			} //End if 
+
+			return false;
+
+		}); //End (window).scroll(function())
+
+
+	});
+
+	</script>
+
+
+
+
+	</div>
+
+</body></html>
